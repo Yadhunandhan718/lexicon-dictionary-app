@@ -1,0 +1,61 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to publish the APK to the Releases page
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The prebuilt dictionary is normally committed. If it is missing
+      # (e.g. you excluded it from git), rebuild it from WordNet + CMUdict.
+      - name: Set up Python (only if the dictionary must be rebuilt)
+        if: ${{ hashFiles('app/src/main/assets/dictionary.db') == '' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild dictionary.db
+        if: ${{ hashFiles('app/src/main/assets/dictionary.db') == '' }}
+        run: |
+          pip install nltk cmudict wordfreq
+          python -m nltk.downloader wordnet
+          python tools/build_db.py
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon
+
+      - name: Name the APK
+        run: cp app/build/outputs/apk/release/app-release.apk Lexicon.apk
+
+      # Download from the run page: Actions -> the run -> Artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lexicon-apk
+          path: Lexicon.apk
+
+      # Easier on a phone: Releases page -> "Latest build" -> Lexicon.apk
+      - name: Publish to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest build
+          body: Newest APK, built automatically from the main branch.
+          files: Lexicon.apk
+          make_latest: true

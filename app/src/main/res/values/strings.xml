@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lexicon</string>
+    <string name="search_hint">Search a word</string>
+    <string name="clear">Clear search</string>
+    <string name="home_desc">Lexicon, back to home</string>
+    <string name="preparing">Preparing your dictionary…\nThis only happens once.</string>
+    <string name="load_failed">Couldn\'t load the dictionary. Please reinstall the app.</string>
+    <string name="pronounce">Pronounce %1$s</string>
+    <string name="look_up">Look up %1$s</string>
+    <string name="word_of_day">WORD OF THE DAY</string>
+    <string name="recent">RECENT</string>
+    <string name="clear_history">Clear</string>
+    <string name="similar">SIMILAR</string>
+    <string name="hint_empty">Type a word above to look it up.</string>
+    <string name="about_link">About · sources &amp; licences</string>
+    <string name="about_title">About Lexicon</string>
+    <string name="about_body">Works fully offline. No ads, no accounts, no tracking.\n\nData\n• Princeton WordNet 3.0 — definitions, examples and synonyms\n• CMU Pronouncing Dictionary — pronunciations (US English, converted to IPA)\n• wordfreq — word popularity, used to rank suggestions\n\nSpoken audio comes from your phone\'s own text-to-speech voice.\n\nFonts: Playfair Display and Inter, under the SIL Open Font License 1.1.\n\nTip: select a word in any app and choose Lexicon from the menu to look it up.</string>
+    <string name="no_entry">No entry for “%1$s”</string>
+    <string name="try_these">Check the spelling, or try one of these:</string>
+    <string name="nothing_similar">Nothing similar found. Try another spelling.</string>
+    <string name="tts_unavailable">Voice isn\'t ready. Check your phone\'s text-to-speech settings.</string>
+</resources>

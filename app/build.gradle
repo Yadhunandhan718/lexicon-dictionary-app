@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.yadhu.lexicon'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.yadhu.lexicon'
+        minSdk 27
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            // Shrunk + optimised. Signed with the debug key so the APK installs
+            // straight away; swap in your own keystore for Play Store releases.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// Deliberately no dependencies: plain framework widgets keep the APK tiny.
+dependencies {
+}

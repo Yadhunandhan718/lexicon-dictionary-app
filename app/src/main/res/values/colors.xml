@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Paper and ink" palette. Text colours all pass WCAG AA on their backgrounds. -->
+    <color name="bg">#F7F3EC</color>
+    <color name="surface">#FFFDF9</color>
+    <color name="ink">#1F1D1A</color>
+    <color name="muted">#6B655B</color>
+    <color name="accent">#8C2F39</color>
+    <color name="accent_soft">#F1E2DF</color>
+    <color name="line">#DDD5C5</color>
+    <color name="chip">#EFE8DA</color>
+    <color name="ripple">#228C2F39</color>
+    <color name="icon_bg">#8C2F39</color>
+</resources>
